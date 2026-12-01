@@ -21,7 +21,7 @@ class Settings(BaseSettings):
     )
 
     # --- LLM (any LiteLLM model string: gemini/..., azure/..., openai/..., ollama/...) ---
-    llm_model: str = "gemini/gemini-3.5-flash"
+    llm_model: str = "gemini/gemini-2.5-flash"
     judge_model: str | None = None  # defaults to llm_model
     llm_temperature: float = 0.1
     llm_timeout_s: float = 60.0

@@ -176,12 +176,10 @@ async def test_agent_astream_events_and_done_equality(
     backend = LocalToolBackend(local_tools)
     answer_text = "To reset your password, visit the self-service portal [KB-004]."
 
-    # 1. Run via agent.run()
     llm1 = ScriptedLLM([LLMResponse(content=answer_text, tool_calls=[])])
     agent1 = HelpdeskAgent(llm1, fake_retriever, backend)
     run_result = await agent1.run("How do I reset my password?")
 
-    # 2. Run via agent.astream()
     llm2 = ScriptedLLM([LLMResponse(content=answer_text, tool_calls=[])])
     agent2 = HelpdeskAgent(llm2, fake_retriever, backend)
     events: list[dict[str, Any]] = []

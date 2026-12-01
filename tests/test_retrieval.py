@@ -144,28 +144,24 @@ def test_hybrid_retriever_modes() -> None:
 
     retriever = HybridRetriever(bm25, dense, reranker=reranker, candidate_k=3)
 
-    # 1. Mode BM25
     bm25_hits = retriever.search("AnyConnect timeout", k=2, mode=Mode.BM25)
     assert len(bm25_hits) > 0
     assert bm25_hits[0].chunk.doc_id == "KB-001"
 
-    # 2. Mode Dense
     dense_hits = retriever.search("visitor wireless", k=2, mode=Mode.DENSE)
     assert len(dense_hits) > 0
 
-    # 3. Mode Hybrid
     hybrid_hits = retriever.search("certificate failure", k=2, mode=Mode.HYBRID)
     assert len(hybrid_hits) > 0
     assert hybrid_hits[0].chunk.doc_id == "KB-002"
 
-    # 4. Mode Hybrid Rerank
     rerank_hits = retriever.search(
         "certificate validation failure Intune", k=2, mode=Mode.HYBRID_RERANK
     )
     assert len(rerank_hits) > 0
     assert rerank_hits[0].chunk.doc_id == "KB-002"
 
-    # 5. Missing reranker raises error on HYBRID_RERANK
+    # Hybrid rerank requires an explicit reranker instance rather than falling back
     no_rerank_retriever = HybridRetriever(bm25, dense, reranker=None)
     with pytest.raises(ValueError, match="hybrid_rerank mode requires a reranker"):
         no_rerank_retriever.search("test", mode=Mode.HYBRID_RERANK)

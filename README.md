@@ -76,7 +76,7 @@ cp .env.example .env
 Set your model and API key in `.env`:
 
 ```ini
-HELPDESK_LLM_MODEL=gemini/gemini-3.5-flash
+HELPDESK_LLM_MODEL=gemini/gemini-2.5-flash
 GEMINI_API_KEY=your_api_key_here
 ```
 
